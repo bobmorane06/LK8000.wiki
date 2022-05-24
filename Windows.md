@@ -8,26 +8,25 @@ To set up a development environment on Windows, there are a number of options.
 * Follow the [[Linux]] steps inside the Virtual PC.
 
 ## Windows Subsystem for Linux / WSL2
-Though it's not yet possible to natively run Linux GUI apps under Windows (though it's announced for the end of 2020), you can run a command-line Ubuntu via Windows Subsystem for Linux (WSL2) that boots in seconds vs. a traditional Virtual Machine. 
+A hybrid option of native Windows / Linux environment is to install WSL2 on Windows 10 or 11 - follow instructions here: [[Linux-via-Windows-WSL2]].
 
-If WSL2 isn't installed there are many tutorials online, basically it entails adding the feature to Windows (Control Panel / Programs / Programs and Features / Turn Windows features on or off / Enable Windows subsystem for Linux), and next installing Ubuntu from the Windows Store (additionally you may also want to install the enhanced Windows Terminal from the Windows Store too)
-
-Once WSL2 is setup, open your new Ubuntu terminal and follow the [[Linux]] steps.
-
-Don't forget to [[Install-GeographicLib--(v6.1-and-later)]]
-
-Also install MinGW: 
+Once WSL2 and the build environment are setup, to build LK8000-PC.exe, from the root of the LK8000 project run:
 ```
-sudo apt install mingw-w64
+make TARGET=PC 
+```
+After your first successfull build, add the `distrib` option to your make command, copy the contents of the LK8000 folders structure to your Windows C or D drive and run LK8000-PC.exe from there:
+
+```
+make TARGET=PC distrib
+cp -R ./Distrib/PC/LK8000 /mnt/c/_your_path_to_LK8000
+```
+For subsequent builds, you can copy only the executable:
+```
+cp ./LK8000-PC.exe /mnt/c/_your_path_to_LK8000/LK8000
 ```
 
-Build for PC, from the root of the LK8000 project with:
-```
-make TARGET=PC
-```
-Note: if you want a shorter build time, add a -j16 (or whatever number of threads you want to assign to it) to the make command. 
 
-You have setup the environment to build for other targets too, though [[Android]] requires further steps. 
+With the WSL2 option you have setup the environment to build for other targets than Windows too of course, see [[Linux-via-Windows-WSL2]] section. 
 
 
 ## Cygwin_X86
