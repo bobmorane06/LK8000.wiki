@@ -12,7 +12,7 @@ _Known limitation_: If WSL2 is installed, virtualbox won't work, unless you disa
 ### Build for Linux
 Nothing different from native linux machines or VMs, just follow the [[Linux]] steps. 
 
-With WSL2 (not with WSL) you can even run the linux GUI app from the WSL terminal, see "Testing LK8000 on WSL" at the end of this page.
+With WSL2 (not with WSL) you can even run the linux GUI app from the WSL terminal, see at the end of this page [Testing LK8000 on WSL](#Testing-LK8000-on-WSL).
 
 ### Build for Android (symlinks constraint)
 If you intend to build for android, as WSL can't create symlinks on an NTFS drive, you must add a symlinks option when cloning your LK8000 fork. Open WSL **as admin** and run the following commands: 
