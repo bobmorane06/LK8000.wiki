@@ -1,18 +1,34 @@
 ## Windows Subsystem for Linux / WSL2
 A convenient option to build LK8000 on Windows PCs without running a Virtual Machine is to use a command-line Ubuntu via Windows Subsystem for Linux (WSL2) that boots in seconds vs. a traditional VM. 
 
-If WSL2 isn't installed on your machine there are many tutorials online, basically it entails adding the feature to Windows (Control Panel / Programs / Programs and Features / Turn Windows features on or off / Enable Windows subsystem for Linux), and next installing Ubuntu from the Windows Store. Ensure you have the proper Windows version: Windows 10 version 2004 and higher (Build 19041 and higher) or Windows 11 (prerequisites as of May 2022). Microsoft's instructions to setup WSL2 can be found [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Interesting tips to setup a development environment [here](https://docs.microsoft.com/en-us/windows/wsl/setup/environment).
+If WSL2 isn't installed on your machine there are many tutorials online, starting with [Micosoft's instructions](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Ensure you have the proper Windows version: Windows 10 version 2004 and higher (Build 19041 and higher) or Windows 11 (prerequisites as of May 2022).  
+
+Interesting tips to setup a development environment [here](https://docs.microsoft.com/en-us/windows/wsl/setup/environment).
 
 Additionally you may want to install the enhanced Windows Terminal from the Windows Store that offers a few bells & wistles such as tabs support.  
 
-### Setup your environment
-Now that WSL2 is setup, open your new Ubuntu terminal and follow the [[Linux]] steps. 
+_Known limitation_: If WSL2 is installed, virtualbox won't work, unless you disable Nested VT-x/AMD-V for the VM, which unfortunately will make your VM very slooow.
 
-#### Symlinks for android build
-If you intend to build for android, don't forget about symlinks: when cloning your LK8000 fork, run WSL **as admin** and clone your repo with symlinks. If you forget this step some symbolic links will be wrong and the android build will fail.
+### Build for Linux
+Nothing different from native linux machines or VMs, just follow the [[Linux]] steps. 
+
+With WSL2 (not with WSL) you can even run the linux GUI app from the WSL terminal, see "Testing LK8000 on WSL" at the end of this page.
+
+### Build for Android (symlinks constraint)
+If you intend to build for android, as WSL can't create symlinks on an NTFS drive, you must add a symlinks option when cloning your LK8000 fork. Open WSL **as admin** and run the following commands: 
+
 ```
 git clone -c core.symlinks=true https://github.com/your_git_user/LK8000.git
+git submodule update --init --recursive
 ```
+If you missed this step, some symbolic links will be wrong and the android build will fail. You can add  symlinks support after your intial clone by using:
+```
+git config --global --add core.symlinks true
+```
+
+Then follow the [[Android]] build directions. 
+
+### Build for PC
 
 If you haven't done so, [[Install-GeographicLib--(v6.1-and-later)]]
 
@@ -25,15 +41,7 @@ Build for PC, from the root of the LK8000 project with:
 ```
 make TARGET=PC
 ```
-Note: if you want a shorter build time, add a -j16 (or whatever number of threads you want to assign to it) to the make command. 
 
-Build for Linux should work, you can even run the GUI app from WSL, see **Testing LK8000 on WSL** at the end of this page. 
-```
-make TARGET=LINUX
-```
-
-
-[[Android]] requires further steps. 
 
 ### Visual Studio Code and WSL
 If you install the [Remote WSL extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl) in vscode Windows, you can then launch it in bash/zsh from the root of the LK8000 project with:
@@ -41,14 +49,7 @@ If you install the [Remote WSL extension](https://marketplace.visualstudio.com/i
 code .
 ```
 This will open Visual Studio Code from Windows but access your repo in WSL Linux and deal with the Windows/Linux file systems without messing up files. 
- 
-Popular and useful extensions in vscode are:
-* C/C++
-* Git Lens
-* Git Graph
-* GitHub Pull Requests and Issues
 
-Note: If WSL2 is installed, virtualbox won't work, unless you disable Nested VT-x/AMD-V for the VM (which unfortunately will make your VM very slooow)
 
 ### Testing LK8000 on WSL
 WSL2 allows to run graphical apps on Windows, either by redirecting the DISPLAY to Windows, or natively depending on the version of Windows you run.
@@ -66,4 +67,10 @@ export DISPLAY="`grep nameserver /etc/resolv.conf | sed 's/nameserver //'`:0"
 ```
 Don't forget to run `source ~/.bashrc` or `source ~/.zshrc` to reload the new environment variables values. 
 
-Once you've built the Linux version of LK8000, `cd` to the folder where you copied the Linux binaries and LK8000 distribution folders and simply run it with `./LK8000-LINUX`. It's a bit slower to launch than running `LK8000-PC.exe` from Windows, but it works as well and is great for debugging from WSL2.
+Deploy the distribution folder contents to your home folder with the `install` option, `cd` to the folder and simply run it:
+```
+make TARGET=LINUX install
+cd ~/LK8000
+./LK8000-LINUX
+```
+It may be a bit slower to launch than running `LK8000-PC.exe` from Windows, but it works as well and is great for debugging from WSL2.
