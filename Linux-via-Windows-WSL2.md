@@ -41,7 +41,11 @@ Build for PC, from the root of the LK8000 project with:
 ```
 make TARGET=PC
 ```
-
+To move files to Windows (outside of WSL2), simply copy to /mnt/c/_your_path_to_LK8000, e.g.:
+```
+make TARGET=PC distrib
+cp -R ./Distrib/PC/LK8000 /mnt/c/_your_path_to_LK8000
+``` 
 
 ### Visual Studio Code and WSL
 If you install the [Remote WSL extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl) in vscode Windows, you can then launch it in bash/zsh from the root of the LK8000 project with:
